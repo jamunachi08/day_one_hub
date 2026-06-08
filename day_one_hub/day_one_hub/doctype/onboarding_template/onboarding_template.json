@@ -1,0 +1,126 @@
+{
+ "actions": [],
+ "creation": "2026-01-01 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "template_name",
+  "is_active",
+  "cb_filters",
+  "company",
+  "sec_scope",
+  "department",
+  "designation",
+  "cb_scope",
+  "branch",
+  "sec_tasks",
+  "tasks"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_name",
+   "label": "Template Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "is_active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb_filters",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company"
+  },
+  {
+   "fieldname": "sec_scope",
+   "label": "Applies To",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "department",
+   "label": "Department",
+   "fieldtype": "Link",
+   "options": "Department",
+   "description": "Leave blank to apply to all departments."
+  },
+  {
+   "fieldname": "designation",
+   "label": "Designation",
+   "fieldtype": "Link",
+   "options": "Designation"
+  },
+  {
+   "fieldname": "cb_scope",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "branch",
+   "label": "Branch / Location",
+   "fieldtype": "Link",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "sec_tasks",
+   "label": "Task Set",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "tasks",
+   "label": "Tasks",
+   "fieldtype": "Table",
+   "options": "Onboarding Template Task"
+  }
+ ],
+ "links": [],
+ "modified": "2026-01-01 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Day One Hub",
+ "name": "Onboarding Template",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "istable": 0,
+ "editable_grid": 1,
+ "autoname": "field:template_name",
+ "title_field": "template_name",
+ "show_title_field_in_link": 1
+}

@@ -1,0 +1,188 @@
+{
+ "actions": [],
+ "creation": "2026-01-01 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "onboarding_case",
+  "subject",
+  "category",
+  "status",
+  "cb1",
+  "employee",
+  "assigned_role",
+  "assigned_to",
+  "priority",
+  "must_have",
+  "due_date",
+  "sec_notes",
+  "blocker_notes",
+  "completion_notes",
+  "completed_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "onboarding_case",
+   "label": "Onboarding Case",
+   "fieldtype": "Link",
+   "options": "Onboarding Case",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "subject",
+   "label": "Subject",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "category",
+   "label": "Category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "HR\nManager\nIT\nFacilities\nSecurity\nDocuments\nTraining\nNew Hire"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "default": "Open",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Open\nIn Progress\nBlocked\nCompleted\nCancelled"
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employee",
+   "label": "Employee",
+   "fieldtype": "Link",
+   "options": "Employee",
+   "read_only": 1,
+   "fetch_from": "onboarding_case.employee"
+  },
+  {
+   "fieldname": "assigned_role",
+   "label": "Assigned Role",
+   "fieldtype": "Link",
+   "options": "Role"
+  },
+  {
+   "fieldname": "assigned_to",
+   "label": "Assigned To",
+   "fieldtype": "Link",
+   "options": "User"
+  },
+  {
+   "fieldname": "priority",
+   "label": "Priority",
+   "fieldtype": "Select",
+   "options": "Low\nMedium\nHigh\nUrgent",
+   "default": "Medium",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "must_have",
+   "label": "Must Have for Day One",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "due_date",
+   "label": "Due Date",
+   "fieldtype": "Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sec_notes",
+   "label": "Notes",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "blocker_notes",
+   "label": "Blocker / Exception Notes",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "completion_notes",
+   "label": "Completion Notes",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "completed_on",
+   "label": "Completed On",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-01-01 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Day One Hub",
+ "name": "Onboarding Task",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Day One Hub Agent",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "istable": 0,
+ "editable_grid": 1,
+ "autoname": "format:ONB-TASK-{#####}",
+ "title_field": "subject",
+ "show_title_field_in_link": 1
+}

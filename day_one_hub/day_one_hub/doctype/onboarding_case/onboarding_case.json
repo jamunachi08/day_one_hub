@@ -1,0 +1,235 @@
+{
+ "actions": [],
+ "creation": "2026-01-01 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "status",
+  "progress",
+  "readiness",
+  "cb1",
+  "company",
+  "department",
+  "designation",
+  "branch",
+  "date_of_joining",
+  "reports_to",
+  "sec_template",
+  "template",
+  "source",
+  "sec_summary",
+  "total_tasks",
+  "open_tasks",
+  "cb2",
+  "blocked_tasks",
+  "completed_tasks"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "label": "Employee",
+   "fieldtype": "Link",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "label": "Employee Name",
+   "fieldtype": "Data",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "default": "Open",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Open\nIn Progress\nBlocked\nReady for Day One\nCompleted\nCancelled"
+  },
+  {
+   "fieldname": "progress",
+   "label": "Progress %",
+   "fieldtype": "Percent",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "readiness",
+   "label": "Day-One Ready",
+   "fieldtype": "Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "fetch_from": "employee.company"
+  },
+  {
+   "fieldname": "department",
+   "label": "Department",
+   "fieldtype": "Link",
+   "options": "Department",
+   "fetch_from": "employee.department"
+  },
+  {
+   "fieldname": "designation",
+   "label": "Designation",
+   "fieldtype": "Link",
+   "options": "Designation",
+   "fetch_from": "employee.designation"
+  },
+  {
+   "fieldname": "branch",
+   "label": "Branch / Location",
+   "fieldtype": "Link",
+   "options": "Branch",
+   "fetch_from": "employee.branch"
+  },
+  {
+   "fieldname": "date_of_joining",
+   "label": "Date of Joining",
+   "fieldtype": "Date",
+   "in_standard_filter": 1,
+   "fetch_from": "employee.date_of_joining"
+  },
+  {
+   "fieldname": "reports_to",
+   "label": "Manager",
+   "fieldtype": "Link",
+   "options": "Employee",
+   "fetch_from": "employee.reports_to"
+  },
+  {
+   "fieldname": "sec_template",
+   "label": "Orchestration",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "template",
+   "label": "Onboarding Template",
+   "fieldtype": "Link",
+   "options": "Onboarding Template"
+  },
+  {
+   "fieldname": "source",
+   "label": "Source",
+   "fieldtype": "Select",
+   "options": "Manual\nEmployee Hook\nHRIS Push\nJob Offer",
+   "default": "Manual",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_summary",
+   "label": "Task Summary",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_tasks",
+   "label": "Total Tasks",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "open_tasks",
+   "label": "Open / In Progress",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "blocked_tasks",
+   "label": "Blocked",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "completed_tasks",
+   "label": "Completed",
+   "fieldtype": "Int",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-01-01 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Day One Hub",
+ "name": "Onboarding Case",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Day One Hub Agent",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "istable": 0,
+ "editable_grid": 1,
+ "autoname": "format:ONB-{YYYY}-{#####}",
+ "title_field": "employee_name",
+ "show_title_field_in_link": 1
+}

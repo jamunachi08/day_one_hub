@@ -1,0 +1,73 @@
+{% extends "templates/web.html" %}
+{% block title %}{{ _("Day One Hub") }}{% endblock %}
+
+{% block style %}
+<style>
+  .doh-wrap { max-width: 1080px; margin: 0 auto; }
+  .doh-hero { background: linear-gradient(135deg,#2E5BFF,#1B3BB3); color:#fff;
+    border-radius:16px; padding:28px 32px; margin-bottom:24px; }
+  .doh-hero h1 { margin:0 0 6px; font-size:26px; }
+  .doh-bar { height:10px; background:rgba(255,255,255,.25); border-radius:6px;
+    overflow:hidden; margin-top:14px; }
+  .doh-bar > span { display:block; height:100%; background:#fff; }
+  .doh-grid { display:grid; grid-template-columns:2fr 1fr; gap:20px; }
+  .doh-card { border:1px solid #e6e9f0; border-radius:14px; padding:20px; background:#fff; }
+  .doh-card h3 { margin:0 0 14px; font-size:16px; }
+  .doh-task { display:flex; justify-content:space-between; align-items:center;
+    padding:12px 0; border-bottom:1px solid #f0f2f7; }
+  .doh-task:last-child { border-bottom:0; }
+  .doh-tag { font-size:11px; padding:2px 8px; border-radius:10px; background:#eef1fb;
+    color:#2E5BFF; margin-left:8px; }
+  .doh-status { font-size:12px; font-weight:600; }
+  .s-Completed { color:#1a8f4c; } .s-Blocked { color:#d4351c; }
+  .s-Open,.s-In.Progress { color:#8a6d00; }
+  .doh-ready { background:#1a8f4c; color:#fff; padding:6px 12px; border-radius:20px;
+    font-size:12px; display:inline-block; }
+  @media (max-width:760px){ .doh-grid{ grid-template-columns:1fr; } }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="doh-wrap">
+{% if no_case %}
+  <div class="doh-card"><p>{{ message }}</p></div>
+{% else %}
+  <div class="doh-hero">
+    <h1>{{ _("Welcome,") }} {{ case.employee_name }} 👋</h1>
+    <div>{{ _("Start date") }}: <b>{{ frappe.format(case.date_of_joining, {"fieldtype":"Date"}) }}</b>
+      &nbsp;·&nbsp; {{ case.status }}
+      {% if case.readiness %}<span class="doh-ready">{{ _("Ready for Day One") }}</span>{% endif %}
+    </div>
+    <div class="doh-bar"><span style="width: {{ case.progress }}%;"></span></div>
+    <div style="margin-top:8px;font-size:13px;">{{ case.progress }}% {{ _("complete") }}
+      · {{ case.completed_tasks }}/{{ case.total_tasks }} {{ _("tasks") }}</div>
+  </div>
+
+  <div class="doh-grid">
+    <div class="doh-card">
+      <h3>{{ _("My Tasks") }}</h3>
+      {% for t in tasks %}
+      <div class="doh-task">
+        <div>{{ t.subject }}<span class="doh-tag">{{ t.category }}</span></div>
+        <div>
+          {% if t.due_date %}<small style="color:#888;margin-right:10px;">
+            {{ frappe.format(t.due_date, {"fieldtype":"Date"}) }}</small>{% endif %}
+          <span class="doh-status s-{{ t.status }}">{{ t.status }}</span>
+        </div>
+      </div>
+      {% else %}<p>{{ _("No tasks assigned yet.") }}</p>{% endfor %}
+    </div>
+
+    <div class="doh-card">
+      <h3>{{ _("Help & Resources") }}</h3>
+      <ul style="padding-left:18px;line-height:2;">
+        <li><a href="/app/onboarding-case/{{ case.name }}">{{ _("View full case") }}</a></li>
+        <li><a href="#">{{ _("HR policies") }}</a></li>
+        <li><a href="#">{{ _("Benefits & payroll") }}</a></li>
+        <li><a href="#">{{ _("Contact HR") }}</a></li>
+      </ul>
+    </div>
+  </div>
+{% endif %}
+</div>
+{% endblock %}
